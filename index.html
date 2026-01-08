@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weiwei TV - Oficial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#0b0b0b; color:#fff; margin:0; }
+    header { padding:20px; text-align:center; background:#111; }
+    h1 { margin:0; color:#ff4fd8; }
+    section { max-width:900px; margin:auto; padding:20px; text-align:center; }
+    footer { text-align:center; padding:15px; background:#111; font-size:14px; }
+    select { padding:8px; border-radius:6px; }
+
+    /* BANNER LIVE */
+    .live-banner {
+      position:relative;
+      max-width:100%;
+      overflow:hidden;
+      border-bottom:3px solid #ff004f;
+    }
+    .live-banner img {
+      width:100%;
+      max-height:280px;
+      object-fit:cover;
+      filter:brightness(0.8);
+    }
+    .live-text {
+      position:absolute;
+      bottom:20px;
+      left:20px;
+      background:red;
+      padding:12px 18px;
+      border-radius:30px;
+      font-weight:bold;
+      animation:pulse 1.2s infinite;
+      box-shadow:0 0 20px rgba(255,0,0,0.8);
+    }
+
+    nav { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:25px; }
+    a.social {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 20px;
+      background:#1a1a1a;
+      border-radius:14px;
+      text-decoration:none;
+      color:#fff;
+      font-weight:bold;
+      position:relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    a.social img {
+      width:26px;
+      height:26px;
+      filter: invert(1);
+    }
+    a.social:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,79,216,0.4);
+      background:#ff4fd8;
+      color:#000;
+    }
+    a.social:hover img { filter: invert(0); }
+
+    /* AO VIVO */
+    .live-badge {
+      position:absolute;
+      top:-10px;
+      right:-10px;
+      background:red;
+      color:#fff;
+      font-size:12px;
+      font-weight:bold;
+      padding:6px 10px;
+      border-radius:20px;
+      animation: pulse 1.2s infinite;
+      box-shadow:0 0 15px rgba(255,0,0,0.8);
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity:1; }
+      50% { transform: scale(1.15); opacity:0.7; }
+      100% { transform: scale(1); opacity:1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="live-banner">
+    <img src="banner-live.jpg" alt="Weiwei TV Ao Vivo" />
+    <div class="live-text">🔴 AO VIVO AGORA</div>
+  </div>
+
+  <h1 id="title">Weiwei TV</h1>
+  <p id="subtitle">Bem-vindo ao site oficial</p>
+
+  <select onchange="changeLanguage(this.value)">
+    <option value="pt">Português</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="zh">中文</option>
+  </select>
+</header>
+
+<section>
+  <h2 id="follow">Siga nas redes</h2>
+  <nav>
+    <a class="social" href="https://www.facebook.com/profile.php?id=61584229192153" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook" />
+      Facebook
+    </a>
+
+    <a class="social" href="https://k.kwai.com/u/@weweitv/nluNtnCF" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/kwai.svg" alt="Kwai" />
+      Kwai
+    </a>
+
+    <a class="social" href="https://www.youtube.com/@tvweweitv" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg" alt="YouTube" />
+      YouTube
+    </a>
+
+    <a class="social" href="https://www.tiktok.com/@x38s563322n" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="TikTok" />
+      TikTok Principal
+    </a>
+
+    <a class="social" href="https://www.tiktok.com/@weiweiloves?lang=pt-BR" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="TikTok" />
+      TikTok Secundário
+    </a>
+
+    <a class="social" href="https://www.tiktok.com/@x38s563322n/live" target="_blank">
+      <span class="live-badge">🔴 AO VIVO</span>
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="TikTok Live" />
+      TikTok Live
+    </a>
+
+    <a class="social" href="https://www.instagram.com/weiweil0ves/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram" />
+      Instagram
+    </a>
+  </nav>
+
+  <!-- VIDEO -->
+  <h2 style="margin-top:50px">🎬 Vídeo</h2>
+  <video controls width="100%" style="max-width:720px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.6)">
+    <source src="video.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+
+  <!-- MUSICAS -->
+  <h2 style="margin-top:50px">🎵 Músicas</h2>
+
+  <audio id="bgMusic" controls autoplay muted style="width:100%;max-width:500px;margin:10px auto;display:block">
+    <source src="musica1.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio controls style="width:100%;max-width:500px;margin:10px auto;display:block">
+    <source src="musica2.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio controls style="width:100%;max-width:500px;margin:10px auto;display:block">
+    <source src="musica3.mp3" type="audio/mpeg">
+  </audio>
+</section>
+
+<footer>
+  <span id="footer">© 2026 Weiwei TV - Todos os direitos reservados</span>
+</footer>
+
+<script>
+  const texts = {
+    pt: { title: "Weiwei TV", subtitle: "Bem-vindo ao site oficial", follow: "Siga nas redes", footer: "© 2026 Weiwei TV - Todos os direitos reservados" },
+    en: { title: "Weiwei TV", subtitle: "Welcome to the official website", follow: "Follow on social media", footer: "© 2026 Weiwei TV - All rights reserved" },
+    es: { title: "Weiwei TV", subtitle: "Bienvenido al sitio oficial", follow: "Síguenos en las redes", footer: "© 2026 Weiwei TV - Todos los derechos reservados" },
+    zh: { title: "薇薇电视", subtitle: "欢迎来到官方网站", follow: "关注我们的社交平台", footer: "© 2026 薇薇电视 - 版权所有" }
+  };
+
+  function changeLanguage(lang) {
+    document.getElementById("title").innerText = texts[lang].title;
+    document.getElementById("subtitle").innerText = texts[lang].subtitle;
+    document.getElementById("follow").innerText = texts[lang].follow;
+    document.getElementById("footer").innerText = texts[lang].footer;
+    document.documentElement.lang = lang;
+  }
+
+  /* ==========================
+     CONTROLE AO VIVO (MANUAL)
+     ========================== */
+  const isLive = false; // 🔴 MUDE PARA true QUANDO ESTIVER EM LIVE
+
+  const liveBadge = document.querySelector('.live-badge');
+  if (liveBadge && !isLive) {
+    liveBadge.style.display = 'none';
+  }
+
+  /* ==========================
+     MÚSICA AUTOMÁTICA AO ENTRAR
+     ========================== */
+  window.addEventListener('click', () => {
+    const music = document.getElementById('bgMusic');
+    if (music && music.muted) {
+      music.muted = false;
+      music.play();
+    }
+  }, { once: true });
+</script>
+
+</body>
+</html>
